@@ -11,12 +11,15 @@
   "author": "guillermo",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "colors": "^1.4.0",
     "dotenv": "^17.2.0",
     "env-var": "^7.5.0",
     "express": "^5.1.0",
     "mongoose": "^8.16.4"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.1",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",

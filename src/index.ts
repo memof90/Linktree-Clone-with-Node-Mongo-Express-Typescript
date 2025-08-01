@@ -1,5 +1,5 @@
-import { MongoDatabase } from "./config/db";
-import { envs } from "./config/plugins/envs.plugin";
+import { envs } from "./config";
+import { MongoDatabase } from "./data/mongo";
 import { Server } from "./server";
 
 (async() => {

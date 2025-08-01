@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import colors from 'colors';
 
 interface ConnectionOptions {
     mongoUrl: string;
@@ -13,9 +14,9 @@ export class MongoDatabase {
             await mongoose.connect(mongoUrl, {
                 dbName: dbName
             });
-            console.log('Mongo connected!')
+            console.log( colors.cyan.bold('Mongo connected!'))
         } catch (error) {
-            console.log("Mongo connection options");
+            console.log(colors.red(`Mongo connection ${error}`));
             throw error;
         }
     }
