@@ -14,4 +14,8 @@ export class UserRegisterRepositoryImpl implements RegisterUserRespository {
   findByEmail(email: string): Promise<IUser | null> {
     return this.registerUserDataSources.findUserByEmail(email);
   }
+
+  findByHandle(handle: string): Promise<IUser | null> {
+    return this.registerUserDataSources.findUserByHanlde(handle);
+  }
 }

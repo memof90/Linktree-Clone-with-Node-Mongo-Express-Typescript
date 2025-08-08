@@ -2,12 +2,24 @@ import { Request, Response } from "express";
 import { ResgisterUserEntity } from "../../domain/entities/registerUser.entity";
 import { RegisterUserRespository } from "../../domain/repository/registerUser.repository";
 import { UserRegister } from "../../domain/use-cases/user/user-register";
+import { validationResult } from "express-validator";
 
 export const createAccount = (
   registerUserRepository: RegisterUserRespository
 ) => {
   // The returned function is the actual Express middleware that will handle the route.
   return async (req: Request, res: Response): Promise<void> => {
+
+    //Express Validation 
+    let errors = validationResult(req)
+
+    if (!errors.isEmpty()) {
+        res
+        .status(400)
+        .json({
+          errors: errors.array()
+        });
+    }
     
     // 1. Extract data from the HTTP request body and validate it using the entity.
     // The RegisterUserEntity.fromObject method will perform basic validation and return null if invalid.
@@ -39,6 +51,7 @@ export const createAccount = (
       res.status(201).json({
         message: "User registered successfully",
         user: {
+          handle: newUser.handle,
           name: newUser.name,
           email: newUser.email,
         },
@@ -52,7 +65,7 @@ export const createAccount = (
       );
 
       // Translate specific domain errors to appropriate HTTP status codes.
-      if (error.message.includes("already exists")) {
+      if (error.message.includes("already exists") || error.message.includes("available")) {
         // If the user already exists, send a 409 Conflict.
         res.status(409).json({ message: error.message });
         return;

@@ -1,3 +1,5 @@
+
+import slugify from "slugify";
 import { IUser, User } from "../../../data/mongo";
 import { hashPassword } from "../../../utils/auth";
 import { ResgisterUserEntity } from "../../entities/registerUser.entity";
@@ -13,7 +15,7 @@ export class UserRegister implements CreateAccountUseCase {
   ) {}
 
   public async execute(data: IUser): Promise<IUser> {
-    const { name, email, password: plainPassword } = data;
+    const { handle, name, email, password: plainPassword } = data;
 
     const existingUser = await this.registerUserRespository.findByEmail(email)
     if (existingUser) {
@@ -21,9 +23,22 @@ export class UserRegister implements CreateAccountUseCase {
       throw new Error('User with this email already exists.');
     }
 
+    const handleName = slugify(handle, {
+        lower: true,
+        trim: true,
+        replacement: '' 
+    });
+
+    const existingHandler = await this.registerUserRespository.findByHandle(handleName)
+
+    if (existingHandler) {
+      throw new Error('User not available.');
+    }
+
     const hashed = await hashPassword(plainPassword);
 
     const userTosave: IUser = {
+      handle: handleName,
       name: name,
       email: email,
       password: hashed,
