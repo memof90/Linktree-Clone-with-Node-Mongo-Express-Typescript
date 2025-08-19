@@ -9,18 +9,7 @@ export const createAccount = (
 ) => {
   // The returned function is the actual Express middleware that will handle the route.
   return async (req: Request, res: Response): Promise<void> => {
-
-    //Express Validation 
-    let errors = validationResult(req)
-
-    if (!errors.isEmpty()) {
-        res
-        .status(400)
-        .json({
-          errors: errors.array()
-        });
-    }
-    
+  
     // 1. Extract data from the HTTP request body and validate it using the entity.
     // The RegisterUserEntity.fromObject method will perform basic validation and return null if invalid.
     const registerUserData = ResgisterUserEntity.fromObject(req.body);

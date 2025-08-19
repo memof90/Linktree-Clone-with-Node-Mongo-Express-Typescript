@@ -5,6 +5,7 @@ import { body } from "express-validator";
 import { createAccount } from "./presentation/user/register-user";
 import { UserLoginRepositoryImpl } from "./infraestructure/repository/user/user-login.repository.Impl";
 import { loginUser } from "./presentation/user/login-user";
+import { handleInputErrors } from "./middleware/validation";
 
 const mongoUserDatasources = new MongoUserDatasources();
 
@@ -29,6 +30,7 @@ router.post(
     .withMessage(
       "The field password can not be empty and you can matches min 8 characters."
     ),
+  handleInputErrors,
   createAccount(mongoRegisterUserRepository)
 );
 
@@ -42,6 +44,7 @@ router.post(
     .withMessage(
       "The field password must be Mandatory."
     ),
+  handleInputErrors,
   loginUser(mongoLoginUserRespository)
 );
 

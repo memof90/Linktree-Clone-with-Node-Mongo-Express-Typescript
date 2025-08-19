@@ -8,15 +8,7 @@ import { ResgisterUserEntity } from "../../domain/entities/registerUser.entity";
 
 export const loginUser = (loginUserRespository: LoginUserRepository) => {
   return async (req: Request, res: Response): Promise<void> => {
-    //Express Validation
-    let errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-      res.status(400).json({
-        errors: errors.array(),
-      });
-    }
-
+  
     const registerUserData = LoginUserEntity.fromObject(req.body);
 
     if (!registerUserData) {
