@@ -1,8 +1,7 @@
 
 import slugify from "slugify";
-import { IUser, User } from "../../../data/mongo";
+import { IUser} from "../../../data/mongo";
 import { hashPassword } from "../../../utils/auth";
-import { ResgisterUserEntity } from "../../entities/registerUser.entity";
 import { RegisterUserRespository } from "../../repository/registerUser.repository";
 
 interface CreateAccountUseCase {

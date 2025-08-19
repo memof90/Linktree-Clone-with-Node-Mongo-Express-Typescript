@@ -7,6 +7,9 @@ export interface IUser {
   password: string;
 }
 
+// Create a new type with only the 'email' and 'password' properties
+export type IUserCredentials = Pick<IUser, 'email' | 'password'>;
+
 const userSchema = new Schema({
   handle: {
     type: String,

@@ -1,7 +1,13 @@
-import { IUser, User } from "../../data/mongo";
+import { IUser, IUserCredentials, User } from "../../data/mongo";
+import { LoginUserDatasources } from "../../domain/datasourcers/loginUser.datasource";
 import { RegisterUserDataSources } from "../../domain/datasourcers/registerUser.datasource";
 
-export class MongoUserDatasources implements RegisterUserDataSources {
+export class MongoUserDatasources
+  implements RegisterUserDataSources, LoginUserDatasources
+{
+
+  // MARK: - Create User
+
   async createUser(userData: IUser): Promise<IUser> {
     try {
       const newUser = new User(userData);
@@ -17,6 +23,8 @@ export class MongoUserDatasources implements RegisterUserDataSources {
     }
   }
 
+  // MARK: - Find User by Email
+
   async findUserByEmail(email: string): Promise<IUser | null> {
     try {
       const user = await User.findOne({ email }).lean(); // .lean() for plain JS object
@@ -28,6 +36,8 @@ export class MongoUserDatasources implements RegisterUserDataSources {
       );
     }
   }
+
+  // MARK: - Find User by Handle
 
   async findUserByHanlde(handle: string): Promise<IUser | null> {
     try {
